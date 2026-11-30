@@ -49,11 +49,11 @@ export default function CharacterScene() {
     const ambLight = new THREE.AmbientLight(0xffffff, 0.7);
     scene.add(ambLight);
 
-    const cyanLight = new THREE.PointLight(0x06b6d4, 1.0, 15);
+    const cyanLight = new THREE.PointLight(0x2dd4bf, 1.1, 15);
     cyanLight.position.set(-2, -1, 3);
     scene.add(cyanLight);
 
-    const purpleLight = new THREE.PointLight(0xa855f7, 0.8, 15);
+    const purpleLight = new THREE.PointLight(0xec4899, 0.9, 15);
     purpleLight.position.set(3, 2.5, 3);
     scene.add(purpleLight);
 
@@ -89,8 +89,8 @@ export default function CharacterScene() {
           }
         });
 
-        model.scale.setScalar(1.55);
-        model.position.set(0, -0.9, 0);
+        model.scale.setScalar(1.7);
+        model.position.set(0, -0.92, 0);
         characterGroup.add(model);
         setIsLoading(false);
         dracoLoader.dispose();
@@ -116,7 +116,7 @@ export default function CharacterScene() {
 
     // 7. Animation Loop
     let animId: number;
-    let clock = new THREE.Clock();
+    const clock = new THREE.Clock();
 
     let blinkTimer = 0;
     let nextBlink = 3.0;
@@ -180,16 +180,9 @@ export default function CharacterScene() {
 
   return (
     <div className="relative w-full h-[450px] sm:h-[500px] md:h-[580px] lg:h-[620px] flex items-center justify-center">
-      {/* Ambient background glow ring */}
-      <div className="absolute w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full bg-gradient-to-tr from-cyan-500/20 via-primary/20 to-purple-500/20 blur-3xl -z-10 pointer-events-none" />
-
-      {/* Thinking / Interactive indicator */}
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 pointer-events-none">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-background/80 border border-primary/20 backdrop-blur-md shadow-lg text-xs text-muted-foreground font-mono">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>Interactive 3D Avatar (Move Cursor)</span>
-        </div>
-      </div>
+      {/* Ground contact: a soft pool of light under the feet anchors the figure */}
+      <div aria-hidden className="absolute bottom-[5%] left-1/2 -translate-x-1/2 h-8 w-48 sm:w-60 rounded-[50%] bg-primary/30 blur-xl pointer-events-none" />
+      <div aria-hidden className="absolute bottom-[7%] left-1/2 -translate-x-1/2 h-3 w-28 sm:w-36 rounded-[50%] bg-black/70 blur-md pointer-events-none" />
 
       {isLoading && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">

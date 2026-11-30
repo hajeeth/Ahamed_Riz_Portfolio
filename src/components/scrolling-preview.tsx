@@ -95,7 +95,7 @@ const ScrollingPreview = ({
           backgroundColor: "#0f172a",
           backgroundImage: bgReady && bg ? `url("${bg}")` : FALLBACK_BG,
           backgroundSize: "cover",
-          backgroundPosition: "center",
+          backgroundPosition: "50% 50%",
         }}
       />
 
@@ -124,14 +124,14 @@ const ScrollingPreview = ({
             // Tall pages fill width and pan; normal images cover the frame.
             backgroundSize: scrolls ? "100% auto" : "cover",
             backgroundRepeat: "no-repeat",
-            backgroundPosition: scrolls ? "50% 0%" : "center",
+            backgroundPosition: scrolls ? "50% 0%" : "50% 50%",
           }}
           animate={
             animate
               ? {
                   backgroundPosition: isHovered ? "50% 100%" : "50% 0%",
                 }
-              : { backgroundPosition: scrolls ? "50% 0%" : "center" }
+              : { backgroundPosition: scrolls ? "50% 0%" : "50% 50%" }
           }
           transition={
             animate

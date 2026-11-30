@@ -224,7 +224,7 @@ const projects: Project[] = [
       <div>
         <TypographyH3>Overview</TypographyH3>
         <TypographyP>
-          A website built for BB'Z CREW, an ambitious budding startup.
+          A website built for BB&apos;Z CREW, an ambitious budding startup.
           Focusing on brand conversion, rapid performance, and distinctive design, the site acts as a complete portal for product offerings and customer acquisition.
         </TypographyP>
         <ProjectsLinks live="https://hajeeth.github.io/BB-z-CREW/" repo="https://github.com/hajeeth/BB-z-CREW" />
