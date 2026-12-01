@@ -4,12 +4,12 @@ import { Euler, Quaternion } from "three";
 import type { ChibiSceneApi, Vec3 } from "@chibi3d/runtime";
 import type { KeyboardScene } from "./scene";
 
-export type KeyboardSection = "hero" | "skills" | "projects" | "contact";
-const SCROLL_SECTIONS = [
-  { id: "skills", previous: "hero", threshold: 0.5 },
-  { id: "projects", previous: "skills", threshold: 0.7 },
-  { id: "contact", previous: "projects", threshold: 0.3 },
-] as const;
+export type KeyboardSection = "hero" | "skills" | "projects" | "away" | "contact";
+const SCROLL_SECTIONS: readonly { id: string; state: KeyboardSection; previous: KeyboardSection; threshold: number }[] = [
+  { id: "skills", state: "skills", previous: "hero", threshold: 0.5 },
+  // Past the skills the board scales away so it never sits behind project cards or long-form content.
+  { id: "projects", state: "away", previous: "skills", threshold: 0.7 },
+];
 
 type Vector = { x: number; y: number; z: number };
 const vector = (v: Vec3): Vector => ({ x: v[0], y: v[1], z: v[2] });
@@ -77,7 +77,7 @@ export function createKeyboardMotion(
     const mobile = window.innerWidth < 768;
     const fit = Math.min(1, window.innerWidth / window.innerHeight * 1.05);
     const [centerX, centerY, centerZ] = scene.document.camera.target;
-    const size = fit * (section === "hero" ? 0.001 : section === "contact" ? 0.75 : section === "skills" ? (mobile ? 0.88 : 1.05) : 0.95);
+    const size = fit * (section === "hero" || section === "away" ? 0.001 : section === "contact" ? 0.75 : section === "skills" ? (mobile ? 0.88 : 1.05) : 0.95);
     const right = !mobile && section === "hero" ? 2.5 : !mobile && section === "contact" ? 3.8 : 0;
     const up = mobile && section === "hero" ? -1.8 : section === "contact" ? -0.8 : 0;
     return {
@@ -171,17 +171,17 @@ export function createKeyboardMotion(
   };
   const syncSection = () => {
     let next: KeyboardSection = "hero";
-    for (const { id, threshold } of SCROLL_SECTIONS) {
-      if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= window.innerHeight * threshold) next = id;
+    for (const { id, state, threshold } of SCROLL_SECTIONS) {
+      if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= window.innerHeight * threshold) next = state;
     }
     return next;
   };
   const triggers = SCROLL_SECTIONS
     .filter(({ id }) => document.getElementById(id))
-    .map(({ id, previous, threshold }) => ScrollTrigger.create({
+    .map(({ id, state, previous, threshold }) => ScrollTrigger.create({
       trigger: `#${id}`,
       start: `top ${threshold * 100}%`,
-      onEnter: () => { if (revealed) applySection(id); },
+      onEnter: () => { if (revealed) applySection(state); },
       onLeaveBack: () => { if (revealed) applySection(previous); },
     }));
   if (document.getElementById("skills")) triggers.push(ScrollTrigger.create({

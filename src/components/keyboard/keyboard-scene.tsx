@@ -124,6 +124,7 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
     const controller = createKeyboardMotion(api.current, scene, (next) => {
       setSection(next);
       input.releaseAll();
+      if (next === "away") return;
       const hash = next === "hero" ? "" : `#${next}`;
       window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + hash);
     }, markActive);
