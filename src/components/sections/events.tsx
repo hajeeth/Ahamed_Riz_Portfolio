@@ -6,8 +6,7 @@ import { eventsData } from "@/data/events";
 import SectionWrapper from "../ui/section-wrapper";
 import { SectionHeader } from "./section-header";
 import { motion } from "motion/react";
-import { MapPin, Calendar, Award } from "lucide-react";
-import { Badge } from "../ui/badge";
+import { cn } from "@/lib/utils";
 
 export default function EventsSection() {
   return (
@@ -15,59 +14,56 @@ export default function EventsSection() {
       <SectionHeader
         id="events"
         title="Events & Hackathons"
-        desc="Startup Showcases, Leadership Summits & Academic Initiatives"
+        desc="Startup showcases, leadership summits and academic initiatives"
         className="mb-14"
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {eventsData.map((event, index) => (
-          <motion.div
-            key={event.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: index * 0.1 }}
-            viewport={{ once: true, margin: "-50px" }}
-            className="group rounded-2xl border border-border/70 bg-card overflow-hidden hover:border-primary/40 hover:shadow-xl transition-all duration-300 flex flex-col"
-          >
-            {/* Image Container */}
-            <div className="relative w-full h-52 overflow-hidden bg-muted">
-              <Image
-                src={event.image}
-                alt={event.title}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
-
-              <div className="absolute top-3 left-3">
-                <Badge variant="secondary" className="backdrop-blur-md bg-background/80 text-foreground font-mono text-xs">
-                  {event.badge}
-                </Badge>
+      <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-6">
+        {eventsData.map((event, index) => {
+          const featured = index === 0;
+          return (
+            <motion.article
+              key={event.id}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: (index % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, margin: "-50px" }}
+              className={cn("group flex flex-col", featured ? "lg:col-span-4" : "lg:col-span-2")}
+            >
+              <div
+                className={cn(
+                  "relative w-full overflow-hidden rounded-2xl bg-muted",
+                  featured ? "aspect-[16/9]" : "aspect-[4/3]"
+                )}
+              >
+                <Image
+                  src={event.image}
+                  alt={event.title}
+                  fill
+                  sizes={featured ? "(max-width: 1024px) 100vw, 66vw" : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"}
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
               </div>
 
-              <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-xs font-mono text-white/90 drop-shadow">
-                <MapPin className="w-3.5 h-3.5 text-primary" />
-                <span>{event.location}</span>
-              </div>
-            </div>
-
-            {/* Content Details */}
-            <div className="p-6 flex-1 flex flex-col justify-between">
-              <div>
-                <span className="text-xs font-mono text-primary font-semibold tracking-wider uppercase block mb-1">
-                  {event.tagline}
-                </span>
-                <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
+              <div className="mt-5">
+                <p className="text-sm text-muted-foreground">
+                  {event.badge} · {event.location}
+                </p>
+                <h3
+                  className={cn(
+                    "mt-1.5 font-display font-bold tracking-tight text-foreground transition-colors group-hover:text-primary",
+                    featured ? "text-2xl md:text-3xl" : "text-xl"
+                  )}
+                >
                   {event.title}
                 </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground md:text-base">
                   {event.description}
                 </p>
               </div>
-            </div>
-          </motion.div>
-        ))}
+            </motion.article>
+          );
+        })}
       </div>
     </SectionWrapper>
   );

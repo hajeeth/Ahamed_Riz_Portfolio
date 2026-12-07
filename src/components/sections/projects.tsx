@@ -19,9 +19,9 @@ import ScrollingPreview from "../scrolling-preview";
 
 const ProjectsSection = () => {
   return (
-    <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh] px-4">
-      <SectionHeader id="projects" title="Projects" />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <SectionWrapper id="projects" className="max-w-7xl mx-auto py-20 px-4">
+      <SectionHeader id="projects" title="Projects" desc="Selected work, built end to end" />
+      <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-3">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
@@ -38,8 +38,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
       <ResponsiveDialog>
         <ResponsiveDialogTrigger className="bg-transparent flex justify-center w-full">
           <div
-            className="group relative w-full max-w-[400px] h-auto rounded-lg overflow-hidden ring-1 ring-white/5"
-            style={{ aspectRatio: "3/2" }}
+            className="group w-full max-w-[400px] text-left"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             onFocus={() => setIsHovered(true)}
@@ -47,21 +46,22 @@ const ProjectCard = ({ project }: { project: Project }) => {
           >
             {/* `src` can be any aspect ratio (tall pages pan, normal ones fit);
                 the wallpaper is an optional /assets/backgrounds/<id>.jpg. */}
-            <ScrollingPreview
-              src={project.src}
-              alt={project.title}
-              bg={`/assets/backgrounds/${project.id}.jpg`}
-              isHovered={isHovered}
-            />
-            <div className="absolute w-full h-24 bottom-0 left-0 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-10">
-              <div className="flex flex-col h-full items-start justify-end p-4">
-                <div className="text-lg text-left [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
-                  {project.title}
-                </div>
-                <div className="text-xs bg-primary text-primary-foreground rounded-lg w-fit px-2">
-                  {project.category}
-                </div>
+            <div
+              className="relative w-full overflow-hidden rounded-xl ring-1 ring-white/10 transition-shadow duration-300 group-hover:ring-primary/50"
+              style={{ aspectRatio: "3/2" }}
+            >
+              <ScrollingPreview
+                src={project.src}
+                alt={project.title}
+                bg={`/assets/backgrounds/${project.id}.jpg`}
+                isHovered={isHovered}
+              />
+            </div>
+            <div className="mt-3 flex flex-col items-start gap-1">
+              <div className="text-lg font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
+                {project.title}
               </div>
+              <div className="text-sm text-muted-foreground">{project.category}</div>
             </div>
           </div>
         </ResponsiveDialogTrigger>

@@ -36,7 +36,7 @@ export default function DomainNotice() {
     <div
       role="status"
       className={cn(
-        "fixed bottom-4 left-1/2 z-50 w-[min(92vw,22rem)] -translate-x-1/2 sm:left-4 sm:translate-x-0",
+        "fixed bottom-4 left-1/2 z-[1050] w-[min(92vw,22rem)] -translate-x-1/2 sm:left-4 sm:translate-x-0",
         "rounded-xl border border-border bg-background/95 p-3 pr-9 shadow-lg backdrop-blur",
         "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2"
       )}

@@ -45,7 +45,7 @@ export default function MotionNudge() {
       role="status"
       aria-live="polite"
       className={cn(
-        "fixed bottom-4 left-1/2 z-50 w-[min(92vw,22rem)] -translate-x-1/2 sm:left-auto sm:right-4 sm:translate-x-0",
+        "fixed bottom-4 left-1/2 z-[1050] w-[min(92vw,22rem)] -translate-x-1/2 sm:left-auto sm:right-4 sm:translate-x-0",
         "rounded-xl border border-border bg-background/95 p-4 shadow-lg backdrop-blur"
       )}
     >

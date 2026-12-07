@@ -15,7 +15,7 @@ export const servicesData: ServiceItem[] = [
     title: "Web Development",
     tagline: "High-Performance Full-Stack Systems",
     description:
-      "Crafting scalable, responsive, and robust web applications with modern architectures like Next.js, React, Node.js, and TypeScript. Focused on high-speed rendering, clean clean code, and stellar user experiences.",
+      "Crafting scalable, responsive, and robust web applications with modern architectures like Next.js, React, Node.js, and TypeScript. Focused on high-speed rendering, clean code, and stellar user experiences.",
     icon: Code,
     deliverables: ["Full-Stack Architecture", "REST & GraphQL APIs", "Database Modeling", "SEO & Performance Optimization"],
   },

@@ -1,143 +1,107 @@
 "use client";
 
 import React, { useState } from "react";
-import { servicesData, ServiceItem } from "@/data/services";
+import { servicesData } from "@/data/services";
 import SectionWrapper from "../ui/section-wrapper";
 import { SectionHeader } from "./section-header";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { Button } from "../ui/button";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 export default function WhatIDoSection() {
-  const [activeService, setActiveService] = useState<ServiceItem>(servicesData[0]);
+  const [openId, setOpenId] = useState<number>(servicesData[0].id);
 
   return (
-    <SectionWrapper id="services" className="max-w-7xl mx-auto py-20 px-4">
+    <SectionWrapper id="services" className="max-w-5xl mx-auto py-20 px-4">
       <SectionHeader
         id="services"
         title="What I Do"
-        desc="Expertise, Services & Creative Problem Solving"
+        desc="Expertise, services and creative problem solving"
         className="mb-14"
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Side: Interactive Service Selectors */}
-        <div className="lg:col-span-5 flex flex-col gap-3">
-          {servicesData.map((service, index) => {
-            const Icon = service.icon;
-            const isSelected = activeService.id === service.id;
-            return (
+      <ul className="border-t border-border">
+        {servicesData.map((service) => {
+          const open = openId === service.id;
+          return (
+            <li key={service.id} className="border-b border-border">
               <button
-                key={service.id}
-                onClick={() => setActiveService(service)}
-                className={`w-full text-left p-5 rounded-2xl border transition-all duration-300 flex items-center justify-between group relative overflow-hidden ${
-                  isSelected
-                    ? "bg-primary/10 border-primary shadow-lg shadow-primary/5"
-                    : "bg-card/50 border-border/60 hover:border-primary/40 hover:bg-card/80"
-                }`}
+                type="button"
+                aria-expanded={open}
+                aria-controls={`service-${service.id}`}
+                onClick={() => setOpenId(open ? -1 : service.id)}
+                className="group flex w-full items-center justify-between gap-6 rounded-sm py-7 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
               >
-                {/* Active vertical accent indicator */}
-                {isSelected && (
-                  <motion.div
-                    layoutId="activeServiceIndicator"
-                    className="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"
-                  />
-                )}
-
-                <div className="flex items-center gap-4">
-                  <div
-                    className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${
-                      isSelected
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-muted text-muted-foreground group-hover:text-foreground"
-                    }`}
+                <span className="flex flex-col gap-1.5 md:flex-row md:items-baseline md:gap-8">
+                  <h3
+                    className={cn(
+                      "font-display text-2xl font-bold tracking-tight transition-colors duration-300 md:text-4xl",
+                      open ? "text-primary" : "text-foreground group-hover:text-primary"
+                    )}
                   >
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-lg text-foreground tracking-tight">
-                      {service.title}
-                    </h3>
-                    <p className="text-xs text-muted-foreground font-mono">
-                      {service.tagline}
-                    </p>
-                  </div>
-                </div>
-
-                <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center transition-transform ${
-                    isSelected ? "text-primary translate-x-1" : "text-muted-foreground opacity-50"
-                  }`}
-                >
-                  <ArrowUpRight className="w-5 h-5" />
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Right Side: Detailed Service Feature Showcase */}
-        <div className="lg:col-span-7">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeService.id}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.3 }}
-              className="p-8 sm:p-10 rounded-3xl border border-border/80 bg-card/60 backdrop-blur-xl relative overflow-hidden shadow-xl"
-            >
-              {/* Ambient gradient blob */}
-              <div className="absolute -top-24 -right-24 w-60 h-60 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
-
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-primary/20 text-primary flex items-center justify-center">
-                  <activeService.icon className="w-5 h-5" />
-                </div>
-                <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
-                  Featured Specialization
+                    {service.title}
+                  </h3>
+                  <span className="text-sm font-normal text-muted-foreground md:text-base">
+                    {service.tagline}
+                  </span>
                 </span>
-              </div>
+                <Plus
+                  aria-hidden
+                  className={cn(
+                    "size-6 shrink-0 text-muted-foreground transition-transform duration-300 ease-out group-hover:text-primary",
+                    open && "rotate-45 text-primary"
+                  )}
+                />
+              </button>
 
-              <h3 className="text-2xl sm:text-3xl font-display font-bold text-foreground mb-4">
-                {activeService.title}
-              </h3>
-
-              <p className="text-muted-foreground text-base sm:text-lg leading-relaxed mb-8">
-                {activeService.description}
-              </p>
-
-              <div className="border-t border-border/60 pt-6 mb-8">
-                <h4 className="text-sm font-mono uppercase tracking-wider text-muted-foreground mb-4">
-                  Core Capabilities & Deliverables
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {activeService.deliverables.map((item, i) => (
-                    <div key={i} className="flex items-center gap-2.5 text-sm font-medium text-foreground">
-                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                      <span>{item}</span>
+              <AnimatePresence initial={false}>
+                {open && (
+                  <motion.div
+                    id={`service-${service.id}`}
+                    key="panel"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="grid gap-8 pb-10 md:grid-cols-[1.3fr_1fr] md:gap-14">
+                      <p className="max-w-prose text-base leading-relaxed text-muted-foreground md:text-lg">
+                        {service.description}
+                      </p>
+                      <ul className="flex flex-col gap-2.5 text-sm font-medium text-foreground md:text-base">
+                        {service.deliverables.map((item) => (
+                          <li
+                            key={item}
+                            className="border-b border-border/60 pb-2.5 last:border-b-0"
+                          >
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                  ))}
-                </div>
-              </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </li>
+          );
+        })}
+      </ul>
 
-              <div className="flex flex-wrap items-center gap-4">
-                <Link href="#contact">
-                  <Button className="rounded-xl px-6">
-                    Request This Service
-                    <ArrowUpRight className="ml-2 w-4 h-4" />
-                  </Button>
-                </Link>
-                <Link href="#projects">
-                  <Button variant="outline" className="rounded-xl px-6">
-                    View Related Projects
-                  </Button>
-                </Link>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
+      <div className="mt-10 flex flex-wrap items-center gap-4">
+        <Link href="#contact">
+          <Button className="rounded-xl px-6">
+            Start a project
+            <ArrowUpRight className="ml-2 size-4" />
+          </Button>
+        </Link>
+        <Link href="#projects">
+          <Button variant="outline" className="rounded-xl px-6">
+            See the work
+          </Button>
+        </Link>
       </div>
     </SectionWrapper>
   );
