@@ -45,8 +45,13 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
     vignette: false,
     preset: lighting ? scene.document.environment.preset : null,
   }), [scene, shadows, softShadows, ao, bloom, lighting]);
-  const dpr = useMemo<[number, number]>(() =>
-    [0.5, Math.min(graphics.dpr, maxDpr)], [maxDpr, graphics.dpr]);
+  // Render at the device's own pixel density (capped by maxDpr). The adaptive
+  // levels only ever step the density down when frames are slow; a flat dpr of 1
+  // made the board look soft on every high-density phone.
+  const dpr = useMemo<[number, number]>(() => {
+    const device = Math.min(typeof window === "undefined" ? 1 : window.devicePixelRatio || 1, maxDpr);
+    return [0.5, graphics.dpr < 1 ? device * graphics.dpr : device];
+  }, [maxDpr, graphics.dpr]);
   const visibleLabel = useRef<string | null>(null);
   const heldKeys = useRef<KeyboardKey[]>([]);
   const input = useMemo(() => createKeyInput(scene.keys, scene.columns), [scene]);

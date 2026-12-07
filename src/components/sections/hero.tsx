@@ -3,7 +3,6 @@
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import React from "react";
-import dynamic from "next/dynamic";
 import { Button } from "../ui/button";
 import { File } from "lucide-react";
 import {
@@ -17,16 +16,7 @@ import ScrollDownIcon from "../scroll-down-icon";
 import { SiGithub, SiLinkedin, SiX } from "react-icons/si";
 import { config } from "@/data/config";
 import SectionWrapper from "../ui/section-wrapper";
-
-// Dynamic import with SSR false for Three.js 3D Avatar
-const CharacterScene = dynamic(() => import("../character/character-scene"), {
-  ssr: false,
-  loading: () => (
-    <div className="w-full h-full min-h-[400px] flex items-center justify-center">
-      <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-    </div>
-  ),
-});
+import HeroPortrait from "../hero-portrait";
 
 const HeroSection = () => {
   const { isLoading } = usePreloader();
@@ -46,7 +36,7 @@ const HeroSection = () => {
                 <BlurIn delay={0.6}>
                   <p
                     className={cn(
-                      "font-medium text-lg text-slate-500 dark:text-zinc-400 cursor-default"
+                      "font-medium text-lg text-slate-600 dark:text-zinc-400 cursor-default"
                     )}
                   >
                     Hello, I am
@@ -161,7 +151,7 @@ const HeroSection = () => {
 
         {/* Right Column: 3D Interactive Character Avatar */}
         <div className="col-span-1 flex items-center justify-center relative z-[2]">
-          <CharacterScene />
+          <HeroPortrait />
         </div>
       </div>
 

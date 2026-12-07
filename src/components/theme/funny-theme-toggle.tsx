@@ -15,6 +15,10 @@ export default function FunnyThemeToggle({
   className?: string;
 }) {
   const { setTheme, theme } = useTheme();
+  // The server always renders the default (dark) branch; wait for mount before
+  // trusting the stored theme so a saved "light" choice doesn't mismatch.
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
   const [counter, setCounter] = React.useState({ dark: 0, light: 0 });
   const { toast } = useToast();
   const ref = React.useRef<HTMLButtonElement>(null);
@@ -78,7 +82,7 @@ export default function FunnyThemeToggle({
 
   return (
     <>
-      {theme === "light" ? (
+      {mounted && theme === "light" ? (
         <Button
           variant="outline"
           size="icon"

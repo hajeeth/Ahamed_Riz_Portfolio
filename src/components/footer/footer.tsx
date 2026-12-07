@@ -21,7 +21,7 @@ function Footer() {
         {config.author}. All rights reserved.
       </p>
       <SocialMediaButtons />
-      <nav className="flex gap-4 sm:gap-6 z-10">
+      <nav className="relative z-10 flex flex-wrap justify-center gap-x-2 sm:gap-x-4">
         {footer.map((link, index) => {
           const { title, href } = link;
 
